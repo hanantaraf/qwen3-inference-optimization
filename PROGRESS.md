@@ -82,3 +82,18 @@ Week 1+2 work cost under $2. Instance destroyed this morning to stop storage cha
 **New hard rule (added to README methodology):** the LAST action of every work session is
 `./teardown.sh`, no exceptions — even if "we'll continue in a bit." Re-renting costs 1 command
 and 5 minutes; idling costs real money. Week 3 needs a ~$10 top-up before starting.
+
+## Week 3 prep — DONE without GPU (2026-12-01) ✅
+
+Zero-cost session (no rental needed for writing code):
+- `triton_kernels.py` — fused residual-add + RMSNorm Triton kernel (single program per row,
+  BLOCK_N covers Qwen3-8B's 4096 hidden size; fp32 accumulation; returns both normalized
+  output AND the residual stream, which the transformer needs for the next add)
+- `test_triton.py` — correctness proof: fp32 strict 1e-5 contract, bf16 production-dtype
+  check, edge shapes (1 row, non-power-of-2 N); exits nonzero on any failure
+- `bench_triton.py` — do_bench race at 1..4096 tokens + effective GB/s + torch.profiler
+  kernel-count comparison (the "why it's faster" evidence)
+- Git repo initialized, first commit `7832426` — 25 files tracked, secrets
+  (.vast_api_key, private SSH key) gitignored and verified untracked
+
+Blocked on GPU (needs $10 top-up): run test_triton.py → bench_triton.py → profiler capture.
