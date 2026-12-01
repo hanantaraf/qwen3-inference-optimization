@@ -1,0 +1,44 @@
+ tokens   eager us   fused us  speedup  fused GB/s
+      1       39.4        7.1    5.53x         4.6
+      8       46.4        7.1    6.54x        37.0
+     32       52.9        7.4    7.19x       142.4
+    128       60.6        9.8    6.21x       429.9
+    512       95.0       17.9    5.31x       938.2
+   1024      169.0       28.9    5.84x      1159.1
+   2048      331.5       49.9    6.64x      1344.6
+   4096      618.0       89.7    6.89x      1496.9
+saved: /root/bench_triton_20261201_212229.csv
+
+[torch.profiler] eager ops at 4096 tokens:
+USDT:2026-12-01 21:22:30 1682:1682 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-01 21:22:30 1682:1682 SyncActivityProfilerHandler.cpp:46] profiler_stop
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us     168.927us        27.86%     168.927us      56.309us             3  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     166.688us        27.49%     166.688us      83.344us             2  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     121.151us        19.98%     121.151us     121.151us             1  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      84.736us        13.98%      84.736us      84.736us             1  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us      60.320us         9.95%      60.320us      60.320us             1  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       2.400us         0.40%       2.400us       2.400us             1  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       2.112us         0.35%       2.112us       2.112us             1  
+                                Activity Buffer Request        87.57%       2.445ms        87.57%       2.445ms       2.445ms       0.000us         0.00%       0.000us       0.000us             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 2.793ms
+Self CUDA time total: 606.334us
+
+USDT:2026-12-01 21:22:30 1682:1682 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-01 21:22:30 1682:1682 SyncActivityProfilerHandler.cpp:46] profiler_stop
+
+[torch.profiler] fused Triton kernel at 4096 tokens:
+-----------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                         Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-----------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+    _fused_add_rmsnorm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      77.982us       100.00%      77.982us      77.982us             1  
+      Activity Buffer Request        97.45%       2.559ms        97.45%       2.559ms       2.559ms       0.000us         0.00%       0.000us       0.000us             1  
+             cuLaunchKernelEx         0.76%      19.890us         0.76%      19.890us      19.890us       0.000us         0.00%       0.000us       0.000us             1  
+        cudaDeviceSynchronize         1.79%      46.972us         1.79%      46.972us      46.972us       0.000us         0.00%       0.000us       0.000us             1  
+-----------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 2.626ms
+Self CUDA time total: 77.982us
+

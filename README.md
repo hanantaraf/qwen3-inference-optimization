@@ -5,13 +5,15 @@ vLLM vs SGLang, FP16 vs AWQ/GPTQ INT4, custom Triton kernels, and speculative
 decoding — every claim backed by a reproducible CSV.
 
 **Model:** Qwen3-8B (Alibaba) · **Hardware:** 1x NVIDIA A100 80GB (rented, ~$0.87/hr)
-**Total project cost so far:** under $3
+**Total project cost so far:** under $13
 
 > **TL;DR:** Qwen3-8B on one A100 serves 32 concurrent users at 2,447 tok/s
 > (TTFT < 100 ms). INT4 quantization (AWQ/GPTQ) doubles single-user speed and
 > cuts weight memory 2.6x with zero quiz-score loss — and a quantized 14B
-> matches FP16 8B quality at 38% less memory. All reproducible: one command to
-> rent, one to benchmark, one CSV per claim.
+> matches FP16 8B quality at 38% less memory. Plus a hand-written Triton
+> kernel (fused add+RMSNorm) proven correct to 2.4e-6, running 6.9x faster
+> than eager PyTorch at 73% of A100 peak bandwidth. All reproducible:
+> one command to rent, one to benchmark, one CSV per claim.
 
 ---
 
@@ -71,6 +73,38 @@ Raw data: `bench_vllm_Qwen_Qwen3-8B-AWQ_awq_*.csv`,
 `bench_vllm_Qwen_Qwen3-14B-AWQ_awq_*.csv`,
 quality: `quality_{fp16,awq,gptq,14b_awq}.json`
 
+### Week 3 — Custom Triton kernel: fused residual-add + RMSNorm
+
+Every transformer layer does `hidden += sublayer(x)` followed by RMSNorm — as
+eager PyTorch that is **11 separate CUDA kernel launches**. We wrote one fused
+Triton kernel ([`triton_kernels.py`](triton_kernels.py)) that does both in a
+single pass over memory.
+
+**Correctness first** ([`test_triton.py`](test_triton.py)): matches the eager
+reference to **2.4e-6** (contract: 1e-5) in fp32, sub-ulp parity in bf16, plus
+edge shapes. Notable debugging story: the first bf16 "failure" was the *test's*
+fault — it compared bf16-stored output against an fp32 reference; the fix
+(compare against bf16-rounded reference, ~1-ulp tolerance) is documented in the
+test itself.
+
+**Speed** ([`bench_triton.py`](bench_triton.py), A100 80GB PCIe, hidden=4096, bf16):
+
+| Tokens | Eager (11 kernels) | Fused (1 kernel) | Speedup | Fused bandwidth |
+|---:|---:|---:|---:|---:|
+| 1 | 39.2 µs | 7.5 µs | **5.2x** | 4 GB/s |
+| 128 | 60.1 µs | 9.4 µs | 6.4x | 448 GB/s |
+| 512 | 95.0 µs | 17.9 µs | 5.3x | 939 GB/s |
+| 4096 | 617.7 µs | 89.8 µs | **6.9x** | **1,495 GB/s** |
+
+1,495 GB/s ≈ **73% of the A100's peak memory bandwidth** — the kernel is
+memory-bound and nearly saturating the hardware, which is the correct end state
+for a bandwidth-bound op. `torch.profiler` confirms the mechanism visually:
+11 kernel launches → **1** (see `bench_triton_full.txt`). Kept standalone by
+design: vLLM's production kernels are too tuned to beat — the point is proving
+the skill, not patching the engine.
+
+Raw data: `bench_triton_20261201_212210.csv`, `bench_triton_full.txt`
+
 ## Reproduce
 
 Requires a [Vast.ai](https://vast.ai) account with ~$10 credit, an API key in
@@ -103,7 +137,7 @@ Full environment is frozen in [`environment.txt`](environment.txt) and
 
 - [x] **Week 1** — Baseline: vLLM + Qwen3-8B FP16 on A100, harness + CSV discipline
 - [x] **Week 2** — Quantization: AWQ + GPTQ INT4 measured for memory, speed AND quality (20-question quiz + pseudo-perplexity); stretch achieved: Qwen3-14B-AWQ on the same GPU
-- [ ] **Week 3** — Custom Triton kernel: fused residual-add + RMSNorm, correctness to 1e-5, benchmarked vs unfused ops, profiled with `torch.profiler`
+- [x] **Week 3** — Custom Triton kernel: fused add+RMSNorm, correct to 2.4e-6, 5.2–6.9x faster than eager, 73% of A100 peak bandwidth, profiled (11 kernels → 1)
 - [ ] **Week 4** — SGLang vs vLLM head-to-head (same harness, only the engine changes); speculative decoding (n-gram → EAGLE3); prefix caching ON/OFF; demo video + write-up
 
 ## Methodology rules

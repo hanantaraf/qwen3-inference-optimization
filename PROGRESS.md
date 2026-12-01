@@ -97,3 +97,18 @@ Zero-cost session (no rental needed for writing code):
   (.vast_api_key, private SSH key) gitignored and verified untracked
 
 Blocked on GPU (needs $10 top-up): run test_triton.py → bench_triton.py → profiler capture.
+
+## Week 3 — Triton kernel — DONE (2026-12-01) ✅ — GPU session cost: $0.02
+
+Instance 63575455 (Ontario, $0.913/hr), template venv is at /venv/main (system python3
+has NO torch — pip install went to the wrong env; use /venv/main/bin/python3).
+- Correctness: fp32 2.4e-6 (contract 1e-5) PASS, bf16 sub-ulp PASS, edge shapes PASS
+- Debug story: bf16 "failure" was the TEST's fault (fp32 reference vs bf16 storage);
+  fixed by comparing against bf16-rounded reference with ~1-ulp tolerance
+- Benchmark: 5.2x @ 1 token → 6.9x @ 4096 tokens; fused hits 1,495 GB/s = 73% of A100 peak
+- Profiler: eager = 11 kernel launches (611 µs), fused = 1 launch (76.7 µs)
+- Artifacts: bench_triton_20261201_212210.csv, bench_triton_full.txt
+- Instance destroyed right after (new default). Credit left: $9.91
+
+**Remaining: Week 4** — SGLang vs vLLM race, speculative decoding, prefix caching ON/OFF,
+demo video, publish to GitHub.
