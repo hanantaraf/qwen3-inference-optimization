@@ -1,0 +1,111 @@
+{
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "tag": "14b_awq",
+  "pseudo_ppl": 1.911,
+  "ppl_tokens": 188,
+  "quiz_score": "20/20",
+  "quiz_pct": 100.0,
+  "elapsed_s": 10.6,
+  "details": [
+    {
+      "q": "What is the capital of Japan?",
+      "answer": "The capital of Japan is Tokyo.",
+      "correct": true
+    },
+    {
+      "q": "What is 17 * 23? Answer with just the number.",
+      "answer": "391",
+      "correct": true
+    },
+    {
+      "q": "Which planet is known as the Red Planet?",
+      "answer": "The planet known as the Red Planet is **Mars**. It is called this because of its reddish appearance, which is due to iron oxide (rust) prevalent in its soil and atmosphere.",
+      "correct": true
+    },
+    {
+      "q": "What is the chemical symbol for gold?",
+      "answer": "The chemical symbol for gold is **Au**.",
+      "correct": true
+    },
+    {
+      "q": "If a train travels 60 km/h for 2.5 hours, how far does it go? Just the number of km.",
+      "answer": "150",
+      "correct": true
+    },
+    {
+      "q": "Who wrote the play 'Romeo and Juliet'?",
+      "answer": "The play *Romeo and Juliet* was written by **William Shakespeare**. It is one of his most famous tragedies, first performed around 1597 and published in the First Folio of 1623. The play tells the story of two young lovers from feuding families in Verona and is renowned for its exploration of love, ",
+      "correct": true
+    },
+    {
+      "q": "What is the largest ocean on Earth?",
+      "answer": "The largest ocean on Earth is the **Pacific Ocean**. It covers more than **60 million square miles** (160 million square kilometers), making it the largest and deepest of Earth's oceanic basins. The Pacific Ocean is also home to the Mariana Trench, the deepest point in the world's oceans.",
+      "correct": true
+    },
+    {
+      "q": "What is 15% of 200? Just the number.",
+      "answer": "30",
+      "correct": true
+    },
+    {
+      "q": "In computing, what does 'RAM' stand for?",
+      "answer": "In computing, **RAM** stands for **Random Access Memory**. It is a type of volatile memory used by computers to store data and machine code that is currently being used or processed by the CPU. RAM allows for fast access to data, enabling the computer to perform tasks efficiently. Unlike storage dev",
+      "correct": true
+    },
+    {
+      "q": "What year did the Apollo 11 mission land humans on the Moon?",
+      "answer": "The Apollo 11 mission landed humans on the Moon in the year **1969**. Specifically, the lunar module *Eagle* landed on the Moon's surface on **July 20, 1969**, with astronauts Neil Armstrong and Edwin \"Buzz\" Aldrin becoming the first humans to walk on the Moon.",
+      "correct": true
+    },
+    {
+      "q": "What is the square root of 144? Just the number.",
+      "answer": "12",
+      "correct": true
+    },
+    {
+      "q": "Which language has the most native speakers in the world?",
+      "answer": "The language with the most native speakers in the world is **Mandarin Chinese**. It is spoken by over **1.3 billion people**, primarily in China. \n\nHowever, if we consider **total speakers** (including both native and second-language speakers), **English** is the most widely spoken language, with ov",
+      "correct": true
+    },
+    {
+      "q": "What is the powerhouse of the cell?",
+      "answer": "The **powerhouse of the cell** is the **mitochondrion** (plural: mitochondria).\n\nMitochondria are organelles found in most eukaryotic cells. They are responsible for producing **ATP (adenosine triphosphate)**, the energy currency of the cell, through a process called **cellular respiration**. This i",
+      "correct": true
+    },
+    {
+      "q": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops Lazzies? Answer yes or no.",
+      "answer": "Yes.",
+      "correct": true
+    },
+    {
+      "q": "What is the currency of Switzerland?",
+      "answer": "The currency of Switzerland is the **Swiss Franc**, which is abbreviated as **CHF**. The name \"Franc\" comes from the French word \"franc,\" meaning \"free,\" and it has been the official currency of Switzerland since 1961. The Swiss Franc is also used in Liechtenstein and is one of the most stable curre",
+      "correct": true
+    },
+    {
+      "q": "A bat and a ball cost $1.10 total. The bat costs $1 more than the ball. How many cents does the ball cost? Just the number.",
+      "answer": "Let the cost of the ball be $ x $ dollars.\n\nThen the bat costs $ x + 1 $ dollars.\n\nTogether, they cost $1.10:\n\n$$\nx + (x + 1) = 1.10\n$$\n\n$$\n2x + 1 = 1.10\n$$\n\n$$\n2x = 0.10\n$$\n\n$$\nx = 0.05\n$$\n\nSo the ball costs **5 cents**.\n\n**Answer: 5**",
+      "correct": true
+    },
+    {
+      "q": "What gas do plants absorb from the atmosphere for photosynthesis?",
+      "answer": "Plants absorb **carbon dioxide (CO\u2082)** from the atmosphere for photosynthesis. \n\nDuring photosynthesis, plants use carbon dioxide, water (H\u2082O), and sunlight to produce glucose (C\u2086H\u2081\u2082O\u2086) and oxygen (O\u2082). The overall chemical equation for photosynthesis is:\n\n**6 CO\u2082 + 6 H\u2082O + light energy \u2192 C\u2086H\u2081\u2082O\u2086 + ",
+      "correct": true
+    },
+    {
+      "q": "How many sides does a hexagon have? Just the number.",
+      "answer": "6",
+      "correct": true
+    },
+    {
+      "q": "Which data structure uses FIFO (first in, first out) order?",
+      "answer": "The data structure that uses **FIFO (First In, First Out)** order is the **Queue**.\n\n### Explanation:\n- In a **Queue**, the element that is inserted **first** is the one that gets **removed first**.\n- This behavior is analogous to a real-world queue, like people waiting in line \u2014 the first person to",
+      "correct": true
+    },
+    {
+      "q": "Tom is taller than Jim. Jim is taller than Sam. Who is the shortest?",
+      "answer": "We are given the following information:\n\n- **Tom is taller than Jim.**\n- **Jim is taller than Sam.**\n\nFrom this, we can establish the order of height:\n\n- **Tom > Jim > Sam**\n\nSo, **Sam is the shortest**.\n\n### Answer: Sam.",
+      "correct": true
+    }
+  ]
+}

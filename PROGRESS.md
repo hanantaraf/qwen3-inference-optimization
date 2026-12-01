@@ -1,0 +1,84 @@
+# Learning AI Skills — Progress Log
+
+## Week 1, Day 1 — DONE (2026-11-30) ✅
+
+**Checkpoint results:**
+- Vast.ai account created (hanantaraf@gmail.com), $10 credit added via Stripe
+- API access working (master key in `.vast_api_key`, keep private!)
+- SSH keypair generated: `vast_ed25519` / `vast_ed25519.pub` (in this folder)
+- Rented 1x A100 80GB PCIe (Oklahoma, $0.873/hr, instance 63397321) via API
+- `nvidia-smi` verified: **NVIDIA A100 80GB PCIe, 81920 MiB** ✅
+- Instance destroyed after smoke test. **Credit remaining: $9.95** (total cost of Day 1: 5 cents, including two mis-clicked rentals that were destroyed within minutes)
+
+**What we learned / set up:**
+- GUI renting on Vast is racy (offers re-sort); the API is deterministic → use `vast_search.py` + API for all future rentals
+- Search script: `vast_search.py` (1x A100 80GB, cheapest first)
+- Create instance: `PUT /api/v0/asks/{offer_id}/` with `template_hash_id: cd01fef018f5123708641836aaedffc7` (PyTorch Vast template), disk 20GB
+- SSH: `ssh -i vast_ed25519 -p <port22 HostPort> root@<public_ip>` (direct IP works better than ssh8.vast.ai proxy)
+- Note: Vast console has 2 leftover custom API keys (kimi-cli, kimi-cli-2) — can delete in Manage Keys for hygiene; the master key is what we use
+- Template note: PyTorch (Vast) auto-resolved to `vastai/pytorch:cuda-13.2.1-auto` on this host
+
+**Next: Week 1, Day 2**
+Rent again (scripted), then: install vLLM, download Qwen3-8B, launch the server, run first request.
+
+## Week 1, Day 2 — DONE (2026-11-30) ✅
+
+- Rented same Oklahoma host via API: instance 63397644, $0.873/hr, disk 60GB, IP 174.78.228.101, SSH port 40457
+- `pip install --break-system-packages --ignore-installed PyJWT vllm` (plain install fails on Debian's PyJWT)
+- **vllm 0.34.0 | torch 2.14.0+cu130 | A100 80GB PCIe**
+- `vllm serve Qwen/Qwen3-8B --port 8000` → model downloaded in ~2 min, "Application startup complete"
+- First chat request succeeded (23 prompt tokens, 100 completion tokens; Qwen3 answers in "thinking mode" with `<think>` reasoning traces)
+- GPU after load: 78,895 / 81,920 MiB — vLLM pre-reserves ~90% VRAM for KV cache (normal, tunable via `--gpu-memory-utilization`)
+- Setup lessons for the blog: pip PyJWT fix; template auto-resolves CUDA 13.2 image; download speed ~130MB/s on this host
+
+**State: instance 63397644 STILL RUNNING (billing $0.873/hr) — destroy when pausing!**
+
+**Next: Week 1, Day 3-4**
+Build the benchmark harness: TTFT, latency, tokens/s, QPS at batch 1–32, save all runs to CSV → baseline numbers.
+
+## Week 2, Part 1 — AWQ quantization — DONE (2026-11-30) ✅
+
+Same instance (63397644). Swapped server to `Qwen/Qwen3-8B-AWQ` (official Alibaba INT4 quant).
+
+**Memory:** weights 15.44 GiB (FP16) → 5.91 GiB (AWQ) = **2.6x smaller**; KV cache grew to 72.19 GiB with the freed space.
+
+**Quality (never shrink silently — proof):**
+- 20-question quiz: FP16 20/20 → AWQ 20/20 (identical score)
+- Pseudo-perplexity (fixed 188-token eval text): FP16 1.899 → AWQ 2.388 (+25.7%)
+- Official reference for context: AIME'24 76.0 (FP16) vs 71.3 (AWQ)
+
+**Speed (AWQ vs FP16, same harness):** ~2.0x faster at concurrency 1-4 (86→173 tok/s single-user),
+tapering to 1.6x at concurrency 32 (2447→3948 aggregate tok/s). Reason: decode is memory-bandwidth
+bound — INT4 moves ~4x less weight data per token; at high batch, compute becomes the bottleneck instead.
+
+Artifacts: quality_fp16.json, quality_awq.json, bench_vllm_Qwen_Qwen3-8B-AWQ_awq_*.csv
+Fixes logged: max_tokens>=1 for prompt_logprobs; prompt_logprobs entries are dicts.
+
+**Remaining Week 2:** GPTQ-Int4 run + Qwen3-14B-AWQ stretch on same GPU.
+
+## Week 2, Part 2 — GPTQ + 14B stretch — DONE (2026-11-30) ✅
+
+**Correction to original plan (documented for blog):** Alibaba ships official AWQ quants for Qwen3,
+but NO official GPTQ-Int4 for Qwen3-8B — used best community quant instead (JunHowie, 1k+ downloads).
+
+**Final 4-way comparison (same A100, same harness):**
+| config | weights | quiz | PPL | tok/s@1 | tok/s@32 | TTFT@32 |
+|---|---|---|---|---|---|---|
+| 8B FP16 | 15.44G | 20/20 | 1.899 | 85.7 | 2447 | 0.092s |
+| 8B AWQ (official) | 5.91G | 20/20 | 2.388 | 173.2 | 3948 | 0.099s |
+| 8B GPTQ (community) | 5.91G | 20/20 | 2.550 | 172.4 | 3966 | 0.096s |
+| 14B AWQ (official) | 9.64G | 20/20 | 1.911 | 121.8 | 2558 | 0.161s |
+
+**Headline finding:** 14B-AWQ ≈ 8B-FP16 quality (PPL 1.911 vs 1.899) at 38% less memory and 1.4x
+faster single-user speed. Quantizing a bigger model beats running a smaller one at FP16.
+AWQ vs GPTQ: same speed, AWQ slightly better PPL — matches AWQ's dominance in job ads.
+
+## ⚠ Expensive lesson (2026-12-01)
+
+Instance 63397644 was left running overnight (~11.5 hrs idle). The full $10 credit drained
+and Vast auto-stopped it at $0.00. Of the $10, roughly $8 was pure idle waste — the actual
+Week 1+2 work cost under $2. Instance destroyed this morning to stop storage charges.
+
+**New hard rule (added to README methodology):** the LAST action of every work session is
+`./teardown.sh`, no exceptions — even if "we'll continue in a bit." Re-renting costs 1 command
+and 5 minutes; idling costs real money. Week 3 needs a ~$10 top-up before starting.

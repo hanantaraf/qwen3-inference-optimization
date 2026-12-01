@@ -1,0 +1,8 @@
+.vast_api_key
+vast_ed25519
+.instance_id
+.instance_addr
+__pycache__/
+pdf-qa/
+*.pyc
+make_story_pdf.py

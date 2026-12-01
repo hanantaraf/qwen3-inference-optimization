@@ -1,0 +1,7 @@
+engine,engine_version,gpu,model,quantization,prefix_caching,max_tokens,concurrency,n_requests,errors,wall_s,qps,total_out_tokens,agg_out_toks_per_s,ttft_mean_s,ttft_p50_s,ttft_p95_s,e2e_mean_s,toks_per_s_per_req
+vllm,0.34.0,NVIDIA A100 80GB PCIe,JunHowie/Qwen3-8B-GPTQ-Int4,gptq,on,128,1,16,0,11.88,1.347,2048,172.4,0.025,0.025,0.026,0.74,172.4
+vllm,0.34.0,NVIDIA A100 80GB PCIe,JunHowie/Qwen3-8B-GPTQ-Int4,gptq,on,128,2,16,0,6.17,2.595,2048,332.1,0.032,0.032,0.037,0.77,166.2
+vllm,0.34.0,NVIDIA A100 80GB PCIe,JunHowie/Qwen3-8B-GPTQ-Int4,gptq,on,128,4,16,0,3.09,5.185,2048,663.7,0.031,0.029,0.046,0.77,166.3
+vllm,0.34.0,NVIDIA A100 80GB PCIe,JunHowie/Qwen3-8B-GPTQ-Int4,gptq,on,128,8,16,0,1.58,10.095,2048,1292.1,0.042,0.042,0.052,0.79,162.3
+vllm,0.34.0,NVIDIA A100 80GB PCIe,JunHowie/Qwen3-8B-GPTQ-Int4,gptq,on,128,16,32,0,1.76,18.212,4096,2331.1,0.068,0.062,0.082,0.87,146.4
+vllm,0.34.0,NVIDIA A100 80GB PCIe,JunHowie/Qwen3-8B-GPTQ-Int4,gptq,on,128,32,64,0,2.07,30.984,8192,3965.9,0.093,0.096,0.116,1.03,124.7

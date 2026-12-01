@@ -1,0 +1,111 @@
+{
+  "model": "JunHowie/Qwen3-8B-GPTQ-Int4",
+  "tag": "gptq",
+  "pseudo_ppl": 2.55,
+  "ppl_tokens": 188,
+  "quiz_score": "20/20",
+  "quiz_pct": 100.0,
+  "elapsed_s": 8.8,
+  "details": [
+    {
+      "q": "What is the capital of Japan?",
+      "answer": "The capital of Japan is Tokyo.",
+      "correct": true
+    },
+    {
+      "q": "What is 17 * 23? Answer with just the number.",
+      "answer": "391",
+      "correct": true
+    },
+    {
+      "q": "Which planet is known as the Red Planet?",
+      "answer": "The planet known as the Red Planet is **Mars**. It is called this because of its reddish appearance, which is due to iron oxide (rust) on its surface.",
+      "correct": true
+    },
+    {
+      "q": "What is the chemical symbol for gold?",
+      "answer": "The chemical symbol for gold is **Au**.",
+      "correct": true
+    },
+    {
+      "q": "If a train travels 60 km/h for 2.5 hours, how far does it go? Just the number of km.",
+      "answer": "To find the distance traveled, use the formula:\n\n$$\n\\text{Distance} = \\text{Speed} \\times \\text{Time}\n$$\n\nGiven:\n- Speed = 60 km/h\n- Time = 2.5 hours\n\n$$\n\\text{Distance} = 60 \\times 2.5 = 150 \\text{ km}\n$$\n\n**Answer: 150**",
+      "correct": true
+    },
+    {
+      "q": "Who wrote the play 'Romeo and Juliet'?",
+      "answer": "The play *Romeo and Juliet* was written by **William Shakespeare**, an English playwright and poet. It is one of his most famous works and is considered a classic of world literature. The play is part of the \"Four Great Tragedies\" and is known for its themes of love, fate, and conflict.",
+      "correct": true
+    },
+    {
+      "q": "What is the largest ocean on Earth?",
+      "answer": "The largest ocean on Earth is the **Pacific Ocean**. It covers an area of approximately **63 million square miles (163 million square kilometers)**, which is more than one-third of the Earth's total surface area. The Pacific Ocean is also the deepest and most geologically active ocean, with the Mari",
+      "correct": true
+    },
+    {
+      "q": "What is 15% of 200? Just the number.",
+      "answer": "30",
+      "correct": true
+    },
+    {
+      "q": "In computing, what does 'RAM' stand for?",
+      "answer": "In computing, **RAM** stands for **Random Access Memory**. It is a type of volatile memory used by computers to store data that is currently being used or processed. RAM allows the CPU to access data quickly, which helps improve the overall performance of the computer.",
+      "correct": true
+    },
+    {
+      "q": "What year did the Apollo 11 mission land humans on the Moon?",
+      "answer": "The Apollo 11 mission landed humans on the Moon in the year **1969**. Specifically, the lunar module *Eagle* touched down on the Moon on **July 20, 1969**, with astronauts Neil Armstrong and Buzz Aldrin becoming the first humans to walk on the lunar surface.",
+      "correct": true
+    },
+    {
+      "q": "What is the square root of 144? Just the number.",
+      "answer": "12",
+      "correct": true
+    },
+    {
+      "q": "Which language has the most native speakers in the world?",
+      "answer": "The language with the most native speakers in the world is **Mandarin Chinese**.\n\n### Key Points:\n- **Mandarin** is the most widely spoken language in the world by number of native speakers.\n- It is the official language of **China**, and it is spoken by over **1.2 billion people** as their first la",
+      "correct": true
+    },
+    {
+      "q": "What is the powerhouse of the cell?",
+      "answer": "The powerhouse of the cell is the **mitochondrion** (plural: mitochondria). \n\nMitochondria are organelles found in the cells of most eukaryotic organisms. They are responsible for producing most of the cell's supply of adenosine triphosphate (ATP), which is the energy currency of the cell. This proc",
+      "correct": true
+    },
+    {
+      "q": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops Lazzies? Answer yes or no.",
+      "answer": "Yes. \n\nIf all Bloops are Razzies and all Razzies are Lazzies, then by transitivity, all Bloops are Lazzies.",
+      "correct": true
+    },
+    {
+      "q": "What is the currency of Switzerland?",
+      "answer": "The currency of Switzerland is the **Swiss Franc (CHF)**. It is subdivided into 100 **Rappen** (or **Cent** in English). The Swiss Franc is known for its stability and is widely used in international trade and finance.",
+      "correct": true
+    },
+    {
+      "q": "A bat and a ball cost $1.10 total. The bat costs $1 more than the ball. How many cents does the ball cost? Just the number.",
+      "answer": "Let's solve the problem step by step.\n\nWe are told:\n\n- A bat and a ball together cost **$1.10**.\n- The **bat costs $1 more** than the ball.\n\nLet\u2019s define:\n\n- Let the **cost of the ball** be **x** dollars.\n- Then the **cost of the bat** is **x + 1** dollars.\n\nNow, the total cost is:\n\n$$\nx + (x + 1) =",
+      "correct": true
+    },
+    {
+      "q": "What gas do plants absorb from the atmosphere for photosynthesis?",
+      "answer": "Plants absorb **carbon dioxide (CO\u2082)** from the atmosphere for photosynthesis. \n\nDuring photosynthesis, plants use carbon dioxide, water, and sunlight to produce glucose and oxygen. The process can be summarized by the following equation:\n\n$$\n6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{light energy} ",
+      "correct": true
+    },
+    {
+      "q": "How many sides does a hexagon have? Just the number.",
+      "answer": "6",
+      "correct": true
+    },
+    {
+      "q": "Which data structure uses FIFO (first in, first out) order?",
+      "answer": "The data structure that uses **FIFO (First In, First Out)** order is the **Queue**.\n\n### Explanation:\n- **FIFO** means that the first element added to the queue is the first one to be removed.\n- A **queue** follows this principle, where elements are added to the **rear** and removed from the **front",
+      "correct": true
+    },
+    {
+      "q": "Tom is taller than Jim. Jim is taller than Sam. Who is the shortest?",
+      "answer": "We are given the following information:\n\n1. **Tom is taller than Jim.**  \n2. **Jim is taller than Sam.**\n\nFrom this, we can form a chain of height comparisons:\n\n- **Tom > Jim**\n- **Jim > Sam**\n\nBy transitivity, this means:\n\n- **Tom > Jim > Sam**\n\nSo, **Sam is the shortest**.\n\n**Answer: Sam is the sh",
+      "correct": true
+    }
+  ]
+}

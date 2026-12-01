@@ -1,0 +1,28 @@
+# Hardware / driver
+NVIDIA A100 80GB PCIe, 81920 MiB, 615.71.09
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
+
+# OS
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6.8.0-138-generic
+
+# Key python packages
+Python 3.12.3
+cuda-bindings                            13.5.0
+cuda-core                                1.2.2
+cuda-pathfinder                          1.9.1
+cuda-python                              13.5.0
+cuda-tile                                1.8.1
+cuda-toolkit                             13.0.3.0
+flashinfer-python                        0.7.3
+httpx                                    0.29.0
+httpx2                                   2.17.0
+numpy                                    2.3.5
+torch                                    2.14.0
+torch_c_dlpack_ext                       0.1.5
+torchaudio                               2.11.0
+torchcodec                               0.17.0
+torchvision                              0.29.0
+transformers                             5.22.2
+triton                                   3.8.0
+vllm                                     0.34.0
