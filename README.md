@@ -105,6 +105,46 @@ the skill, not patching the engine.
 
 Raw data: `bench_triton_20261201_212210.csv`, `bench_triton_full.txt`
 
+### Week 4 — Engine race, speculative decoding, prefix caching
+
+All on the **same A100, same harness, Qwen3-8B FP16** — only one variable moves
+per row. SGLang 1.0.0 vs vLLM 0.34.0:
+
+| Config | tok/s @1 | tok/s @8 | tok/s @32 | TTFT @1 | TTFT @32 |
+|---|---:|---:|---:|---:|---:|
+| vLLM (prefix caching on) | **85.0** | 645 | **2,427** | **0.022 s** | **0.099 s** |
+| SGLang 1.0.0 | 64.4 | 649 | 2,405 | 0.039 s | 0.110 s |
+
+**Dead heat at scale, vLLM ahead on latency-sensitive single-stream** (−24%
+tok/s and ~2x TTFT for SGLang at concurrency 1). At 32 users the engines are
+within 1% of each other — the GPU, not the framework, is the bottleneck there.
+
+**Speculative decoding (n-gram, vLLM):** +4.6% at concurrency 1 (85.0→88.9
+tok/s) but **−42% at concurrency 32** (2,427→1,407 tok/s). The mechanism:
+speculation burns compute on draft tokens that batching would otherwise fill
+with real requests. Verdict: a latency tool for low-traffic serving, a
+throughput tax at scale — measured, not assumed.
+
+**Prefix caching — the two-experiment story:**
+
+1. *First measurement (8 short distinct prompts):* ON vs OFF differed by <1%.
+   An honest negative result: prefix caching can't help when nothing is shared.
+2. *Proper experiment (~500-token shared system prompt, harness extended with
+   `--shared-prefix`):*
+
+| Concurrency | TTFT ON | TTFT OFF | Speedup | tok/s ON | tok/s OFF |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.024 s | 0.065 s | 2.7x | 85 | 82 |
+| 8 | 0.046 s | 0.272 s | 5.9x | 631 | 514 |
+| 32 | 0.088 s | 0.445 s | **5.1x** | **2,226** | 1,220 |
+
+Up to **6.8x lower TTFT** and **1.8x throughput at 32 users** — but only when
+workloads share long prefixes (chat system prompts, RAG contexts, agent loops).
+Both experiments are in the repo; the negative result is kept on purpose.
+
+Raw data: `bench_vllm_*20261201_21*.csv`, `bench_sglang_*.csv`,
+`prefix_on.csv`, `prefix_off.csv`
+
 ## Reproduce
 
 Requires a [Vast.ai](https://vast.ai) account with ~$10 credit, an API key in
@@ -127,6 +167,7 @@ Full environment is frozen in [`environment.txt`](environment.txt) and
 |---|---|
 | `benchmark.py` | The harness. Measures TTFT / latency / tok/s / QPS at concurrency 1–32; one variable at a time; every CSV row tagged with engine, version, GPU, quantization, prefix-caching state |
 | `quality_check.py` | Quality gate: 20-question auto-graded quiz + fixed-sample pseudo-perplexity; run before/after every quantization |
+| `triton_kernels.py`, `test_triton.py`, `bench_triton.py` | Week 3: fused add+RMSNorm kernel, correctness proof, and profiler-backed benchmark |
 | `setup.sh` / `teardown.sh` | One-command rent→serve and destroy, via the Vast.ai API (deterministic — the web UI's offer list re-sorts under your mouse) |
 | `vast_search.py` | Finds the cheapest verified 1x A100 80GB offer |
 | `environment.txt`, `requirements-freeze.txt` | Frozen software/hardware environment |
@@ -138,7 +179,7 @@ Full environment is frozen in [`environment.txt`](environment.txt) and
 - [x] **Week 1** — Baseline: vLLM + Qwen3-8B FP16 on A100, harness + CSV discipline
 - [x] **Week 2** — Quantization: AWQ + GPTQ INT4 measured for memory, speed AND quality (20-question quiz + pseudo-perplexity); stretch achieved: Qwen3-14B-AWQ on the same GPU
 - [x] **Week 3** — Custom Triton kernel: fused add+RMSNorm, correct to 2.4e-6, 5.2–6.9x faster than eager, 73% of A100 peak bandwidth, profiled (11 kernels → 1)
-- [ ] **Week 4** — SGLang vs vLLM head-to-head (same harness, only the engine changes); speculative decoding (n-gram → EAGLE3); prefix caching ON/OFF; demo video + write-up
+- [x] **Week 4** — SGLang vs vLLM (dead heat at scale, vLLM wins single-stream); speculative decoding measured (+4.6% @1, −42% @32); prefix caching proven (negative result, then 5–7x TTFT win with shared prefixes)
 
 ## Methodology rules
 

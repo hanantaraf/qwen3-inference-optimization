@@ -112,3 +112,18 @@ has NO torch — pip install went to the wrong env; use /venv/main/bin/python3).
 
 **Remaining: Week 4** — SGLang vs vLLM race, speculative decoding, prefix caching ON/OFF,
 demo video, publish to GitHub.
+
+## Week 4 — engine race + spec decode + prefix caching — DONE (2026-12-01) ✅
+
+Session 1 (instance 63578563, $0.58): vLLM FP16 rerun, n-gram spec decode, prefix OFF,
+SGLang 1.0.0 — all same machine/harness. Findings: engines tie at conc 32 (2427 vs 2405),
+vLLM wins single-stream (85 vs 64 tok/s, 2x better TTFT); spec decode +4.6% @1 but -42% @32;
+prefix caching ON/OFF <1% with distinct short prompts (honest negative result).
+Session 2 (instance 63581178, $0.40): proper prefix-caching experiment with ~500-token
+shared system prompt (harness got --shared-prefix flag): 2.7-6.8x lower TTFT, 1.8x
+throughput @32. Negative result kept in README on purpose.
+EAGLE3 stretch skipped (documented decision: n-gram result already demonstrates the
+tradeoff; EAGLE3 needs a trained draft head — diminishing returns for remaining budget).
+Credit left: $8.93. All instances destroyed.
+
+**Project build phase COMPLETE. Remaining: demo video + GitHub publish.**

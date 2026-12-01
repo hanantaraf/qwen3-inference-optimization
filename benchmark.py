@@ -35,14 +35,17 @@ PROMPTS = [
     "Write a haiku about machine learning.",
 ]
 
-async def one_request(client, url, model, prompt, max_tokens, results, idx):
+async def one_request(client, url, model, prompt, max_tokens, results, idx,
+                      system_prompt=None):
     """Single streaming request; records TTFT and completion stats."""
     t0 = time.perf_counter()
     ttft = None
     completion_tokens = 0
+    messages = ([{"role": "system", "content": system_prompt}] if system_prompt else []) \
+        + [{"role": "user", "content": prompt}]
     payload = {
         "model": model,
-        "messages": [{"role": "user", "content": prompt}],
+        "messages": messages,
         "max_tokens": max_tokens,
         "ignore_eos": True,          # force exactly max_tokens output -> comparable runs
         "stream": True,
@@ -70,14 +73,16 @@ async def one_request(client, url, model, prompt, max_tokens, results, idx):
         results[idx] = {"ttft": None, "e2e": time.perf_counter() - t0, "out_tokens": 0,
                         "error": str(e)[:120]}
 
-async def run_level(client, url, model, concurrency, n_requests, max_tokens):
+async def run_level(client, url, model, concurrency, n_requests, max_tokens,
+                    system_prompt=None):
     """Fire n_requests with at most `concurrency` in flight; return level summary."""
     sem = asyncio.Semaphore(concurrency)
     results = [None] * n_requests
 
     async def worker(i):
         async with sem:
-            await one_request(client, url, model, PROMPTS[i % len(PROMPTS)], max_tokens, results, i)
+            await one_request(client, url, model, PROMPTS[i % len(PROMPTS)], max_tokens,
+                              results, i, system_prompt=system_prompt)
 
     t0 = time.perf_counter()
     await asyncio.gather(*(worker(i) for i in range(n_requests)))
@@ -113,6 +118,8 @@ async def main():
     ap.add_argument("--engine", default="vllm")
     ap.add_argument("--quant", default="fp16", help="fp16 | awq | gptq | ...")
     ap.add_argument("--prefix-caching", default="on", help="on | off")
+    ap.add_argument("--shared-prefix", default=None,
+                    help="long shared system prompt — exercises prefix caching")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -127,13 +134,15 @@ async def main():
         # warmup (not recorded): fills caches, CUDA graphs, etc.
         print("warmup...", flush=True)
         await asyncio.gather(*(one_request(client, args.url, args.model, PROMPTS[i % len(PROMPTS)],
-                                           32, [{} for _ in range(8)], i) for i in range(8)))
+                                           32, [{} for _ in range(8)], i,
+                                           system_prompt=args.shared_prefix) for i in range(8)))
 
         rows = []
         for conc in [int(x) for x in args.levels.split(",")]:
             n = max(2 * conc, 16)
             print(f"concurrency={conc} requests={n} ...", flush=True)
-            row = await run_level(client, args.url, args.model, conc, n, args.max_tokens)
+            row = await run_level(client, args.url, args.model, conc, n, args.max_tokens,
+                                  system_prompt=args.shared_prefix)
             row.update({"model": args.model, "max_tokens": args.max_tokens, **config})
             rows.append(row)
             print("  ", json.dumps(row), flush=True)

@@ -1,0 +1,7 @@
+engine,engine_version,gpu,model,quantization,prefix_caching,max_tokens,concurrency,n_requests,errors,wall_s,qps,total_out_tokens,agg_out_toks_per_s,ttft_mean_s,ttft_p50_s,ttft_p95_s,e2e_mean_s,toks_per_s_per_req
+vllm,0.34.0,NVIDIA A100 80GB PCIe,Qwen/Qwen3-8B,fp16,on,128,1,16,0,24.09,0.664,2048,85.0,0.021,0.022,0.022,1.51,85.0
+vllm,0.34.0,NVIDIA A100 80GB PCIe,Qwen/Qwen3-8B,fp16,on,128,2,16,0,12.08,1.324,2048,169.5,0.028,0.027,0.033,1.51,84.8
+vllm,0.34.0,NVIDIA A100 80GB PCIe,Qwen/Qwen3-8B,fp16,on,128,4,16,0,6.15,2.603,2048,333.1,0.031,0.027,0.04,1.54,83.3
+vllm,0.34.0,NVIDIA A100 80GB PCIe,Qwen/Qwen3-8B,fp16,on,128,8,16,0,3.18,5.036,2048,644.6,0.046,0.049,0.05,1.58,80.8
+vllm,0.34.0,NVIDIA A100 80GB PCIe,Qwen/Qwen3-8B,fp16,on,128,16,32,0,3.29,9.725,4096,1244.8,0.072,0.07,0.082,1.64,78.0
+vllm,0.34.0,NVIDIA A100 80GB PCIe,Qwen/Qwen3-8B,fp16,on,128,32,64,0,3.37,18.963,8192,2427.3,0.104,0.099,0.121,1.68,76.2
