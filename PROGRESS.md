@@ -127,3 +127,12 @@ tradeoff; EAGLE3 needs a trained draft head — diminishing returns for remainin
 Credit left: $8.93. All instances destroyed.
 
 **Project build phase COMPLETE. Remaining: demo video + GitHub publish.**
+
+## Demo video — DONE (2026-12-01) ✅
+
+`demo_video.mp4` (5:54, 1080p, narrated) — built programmatically from the project's REAL
+outputs (CSVs, test runs, profiler) rendered as terminal scenes + macOS `say` voiceover,
+assembled with ffmpeg (`make_demo_video.py`, re-runnable). 7 scenes: hook, setup, baseline,
+quantization, Triton kernel, Week 4 race + prefix caching, close. Fixed a duration bug
+(99s sentinel padding → 10:36; now pads last frame to narration length). QA: frame extracts
+verified readable, audio+video streams present.
