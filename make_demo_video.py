@@ -103,7 +103,7 @@ class Scene:
         self.events.append((card_frame(title, subtitle, small), hold))
 
     def build(self, idx):
-        custom = find_custom_audio(idx)
+        custom = find_custom_audio(idx + 1)  # scripts are numbered 01..07, scenes 0..6
         if custom:
             audio = custom
             print(f"  scene {idx}: using custom voice {os.path.basename(custom)}")
@@ -112,10 +112,21 @@ class Scene:
             subprocess.run(["say", "-v", "Samantha", "-r", "200", "-o", audio,
                             self.narration], check=True)
         adur = dur_audio(audio)
-        vdur = sum(d for _, d in self.events)
-        f, d = self.events[-1]
         target = adur + 0.6
-        self.events[-1] = (f, d + max(0.0, target - vdur))
+        # Fit the event timeline to the narration: extend the last frame if
+        # short, trim (sentinel holds) if long — never rely on -shortest.
+        acc, trimmed = 0.0, []
+        for frame, dur in self.events:
+            if acc + dur >= target:
+                trimmed.append((frame, max(0.3, target - acc)))
+                acc = target
+                break
+            trimmed.append((frame, dur))
+            acc += dur
+        if acc < target:
+            f, d = trimmed[-1]
+            trimmed[-1] = (f, d + (target - acc))
+        self.events = trimmed
         lst = os.path.join(WORK, f"s{idx}_frames.txt")
         with open(lst, "w") as f:
             for i, (frame, dur) in enumerate(self.events):

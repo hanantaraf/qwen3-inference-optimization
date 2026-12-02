@@ -142,3 +142,13 @@ verified readable, audio+video streams present.
 audio format) into `narration_scripts/` and it replaces the macOS `say` voice for that
 scene; scenes without a custom file fall back to `say`. Narration text per scene exported
 to `narration_scripts/01..07_*.txt` for HeyGen voice-clone TTS or self-recording.
+
+### Demo video re-narrated with Hanan's cloned voice (Dec 2)
+Narration regenerated with the "Hanan" cloned voice via HeyGen Creative Studio
+(HeyGen Voice engine, 1 credit/take), captured from the TTS stream responses
+(`gen_heygen_voice.py`, requires logged-in HeyGen tab via WebBridge). 7 MP3 takes
+saved to narration_scripts/. Fixed two builder bugs: scene/audio index shift
+(scenes are 0-based, scripts 1-based — every scene had the wrong narration) and
+unreliable ffmpeg `-shortest` with sentinel hold=99 frames (now the event
+timeline is trimmed/extended to narration length explicitly). Final: 3:08,
+1080p, every scene duration matches its take to 0.1s; QA frame verified.
