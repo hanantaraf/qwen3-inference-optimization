@@ -136,3 +136,9 @@ assembled with ffmpeg (`make_demo_video.py`, re-runnable). 7 scenes: hook, setup
 quantization, Triton kernel, Week 4 race + prefix caching, close. Fixed a duration bug
 (99s sentinel padding → 10:36; now pads last frame to narration length). QA: frame extracts
 verified readable, audio+video streams present.
+
+### Voice-swap support (Dec 2)
+`make_demo_video.py` now prefers custom narration audio: drop `NN_name.mp3` (any common
+audio format) into `narration_scripts/` and it replaces the macOS `say` voice for that
+scene; scenes without a custom file fall back to `say`. Narration text per scene exported
+to `narration_scripts/01..07_*.txt` for HeyGen voice-clone TTS or self-recording.

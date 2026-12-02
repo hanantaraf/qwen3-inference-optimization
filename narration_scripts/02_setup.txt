@@ -1,0 +1,1 @@
+The whole project runs on a rented A100, eighty seven cents an hour, no special hardware. One script rents the machine, installs vLLM, and serves Qwen three 8B. When the work is done, one more command destroys the machine, so it stops billing.

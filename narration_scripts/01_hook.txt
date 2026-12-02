@@ -1,0 +1,1 @@
+In four weeks, with thirteen dollars of rented GPU time, I benchmarked how to serve Alibaba's Qwen three models the way production inference teams do it. Every number you're about to see is reproducible with three commands. And the best one: a hand-written GPU kernel that runs almost seven times faster than PyTorch's own operations. Let me show you.

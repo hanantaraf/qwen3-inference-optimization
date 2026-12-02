@@ -3,12 +3,26 @@
 Build the 5-minute demo video: terminal-style scenes rendered from the project's
 REAL outputs, narrated with macOS `say`, assembled into 1080p mp4 via ffmpeg.
 """
-import os, subprocess, textwrap, json
+import os, glob, subprocess, textwrap, json
 from PIL import Image, ImageDraw, ImageFont
 import imageio_ffmpeg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "video_build")
+NARR_DIR = os.path.join(HERE, "narration_scripts")
+AUDIO_EXTS = (".mp3", ".m4a", ".wav", ".aac", ".aiff", ".ogg", ".flac")
+
+
+def find_custom_audio(idx):
+    """Return path to a user-recorded/HeyGen voice file for scene idx, or None.
+
+    Drop a file named like 01_hook.mp3 (any audio extension) into
+    narration_scripts/ and it replaces the `say` robot voice for that scene.
+    """
+    for p in sorted(glob.glob(os.path.join(NARR_DIR, f"{idx:02d}_*"))):
+        if os.path.splitext(p)[1].lower() in AUDIO_EXTS:
+            return p
+    return None
 os.makedirs(WORK, exist_ok=True)
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 FFPROBE = FFMPEG.replace("ffmpeg", "ffprobe") if "ffmpeg" in FFMPEG else None
@@ -89,9 +103,14 @@ class Scene:
         self.events.append((card_frame(title, subtitle, small), hold))
 
     def build(self, idx):
-        audio = os.path.join(WORK, f"s{idx}.aiff")
-        subprocess.run(["say", "-v", "Samantha", "-r", "200", "-o", audio,
-                        self.narration], check=True)
+        custom = find_custom_audio(idx)
+        if custom:
+            audio = custom
+            print(f"  scene {idx}: using custom voice {os.path.basename(custom)}")
+        else:
+            audio = os.path.join(WORK, f"s{idx}.aiff")
+            subprocess.run(["say", "-v", "Samantha", "-r", "200", "-o", audio,
+                            self.narration], check=True)
         adur = dur_audio(audio)
         vdur = sum(d for _, d in self.events)
         f, d = self.events[-1]
