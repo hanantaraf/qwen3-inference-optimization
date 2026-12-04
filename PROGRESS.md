@@ -152,3 +152,8 @@ saved to narration_scripts/. Fixed two builder bugs: scene/audio index shift
 unreliable ffmpeg `-shortest` with sentinel hold=99 frames (now the event
 timeline is trimmed/extended to narration length explicitly). Final: 3:08,
 1080p, every scene duration matches its take to 0.1s; QA frame verified.
+
+### Published on GitHub (Dec 4)
+Account `hanantaraf` (Gmail-based), repo **qwen3-inference-optimization** pushed
+public via SSH deploy key. 8 discovery topics + description set. README now links
+demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-optimization
