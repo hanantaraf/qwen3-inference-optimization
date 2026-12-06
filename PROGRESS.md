@@ -167,3 +167,15 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
   draft and possibly one duplicate on the OLvos channel may remain; drafts are not public.)
 - **X/Twitter**: skipped — Cloudflare bot check blocks the automated session; post manually if wanted.
 - **Bilibili**: skipped — requires a Bilibili account (phone verification) to upload.
+
+### Distribution cont. (Dec 6)
+- **Bilibili**: video SUBMITTED (pending platform review) — bilingual title
+  "Qwen3 A100推理优化全记录:vLLM vs SGLang、INT4量化、自研Triton算子(4周,$13)",
+  7 tags (LLM/vLLM/Qwen3/Triton/大模型/推理优化/AI), bilingual description with repo
+  link, creation statement honestly set to "Contains AI-generated content".
+- **LinkedIn Featured**: GitHub repo card added (title + description) and confirmed
+  listed next to the Substack card; EN announcement post feature-clicked. LinkedIn
+  then degraded rendering in the automated session — final visual confirm pending.
+- **X/Twitter**: skipped (Cloudflare bot check blocks automated sessions).
+- **Found + noted**: profile vanity URL is linkedin.com/in/hanan-taraf-464063107;
+  the short linkedin.com/in/hanantaraf used in the applications file 404s.
