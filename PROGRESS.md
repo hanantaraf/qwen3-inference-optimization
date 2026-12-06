@@ -169,7 +169,8 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
 - **Bilibili**: skipped — requires a Bilibili account (phone verification) to upload.
 
 ### Distribution cont. (Dec 6)
-- **Bilibili**: video SUBMITTED (pending platform review) — bilingual title
+- **Bilibili**: video LIVE (passed review, published 2026-12-07 01:16 Beijing time) —
+  https://www.bilibili.com/video/BV1M1CGzVEwm/ — bilingual title
   "Qwen3 A100推理优化全记录:vLLM vs SGLang、INT4量化、自研Triton算子(4周,$13)",
   7 tags (LLM/vLLM/Qwen3/Triton/大模型/推理优化/AI), bilingual description with repo
   link, creation statement honestly set to "Contains AI-generated content".

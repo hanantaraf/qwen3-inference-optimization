@@ -1,6 +1,6 @@
 # Qwen3 Inference Optimization on A100
 
-**[▶ Watch the 3-minute narrated demo on YouTube](https://youtu.be/3VNvvRVDQBs)** (also in-repo: [demo_video.mp4](demo_video.mp4)) — every number in it comes from this repo's CSVs.
+**[▶ Watch the 3-minute narrated demo on YouTube](https://youtu.be/3VNvvRVDQBs)** (mirrors: [Bilibili](https://www.bilibili.com/video/BV1M1CGzVEwm/), in-repo [demo_video.mp4](demo_video.mp4)) — every number in it comes from this repo's CSVs.
 
 Benchmarking and optimizing LLM inference the way production teams do it:
 vLLM vs SGLang, FP16 vs AWQ/GPTQ INT4, custom Triton kernels, and speculative
