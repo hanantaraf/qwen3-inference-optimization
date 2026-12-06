@@ -157,3 +157,13 @@ timeline is trimmed/extended to narration length explicitly). Final: 3:08,
 Account `hanantaraf` (Gmail-based), repo **qwen3-inference-optimization** pushed
 public via SSH deploy key. 8 discovery topics + description set. README now links
 demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-optimization
+
+### Distribution (Dec 4–6)
+- **LinkedIn**: post published from Hanan's account (Dec 4) — 4-week/$13 TL;DR, the four
+  headline results, repo link, hashtags. Confirmed by on-screen "post was successful" dialog.
+- **YouTube**: demo published **PUBLIC** (Dec 6) on the Hanan Taraf channel:
+  https://youtu.be/3VNvvRVDQBs — final title, full description (TL;DR numbers + repo link),
+  audience "not made for kids". Duplicate "demo video" draft deleted. (A "Videos project"
+  draft and possibly one duplicate on the OLvos channel may remain; drafts are not public.)
+- **X/Twitter**: skipped — Cloudflare bot check blocks the automated session; post manually if wanted.
+- **Bilibili**: skipped — requires a Bilibili account (phone verification) to upload.

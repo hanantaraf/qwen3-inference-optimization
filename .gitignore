@@ -7,3 +7,4 @@ pdf-qa/
 *.pyc
 make_story_pdf.py
 video_build/
+.DS_Store
