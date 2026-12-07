@@ -180,3 +180,11 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
 - **X/Twitter**: skipped (Cloudflare bot check blocks automated sessions).
 - **Found + noted**: profile vanity URL is linkedin.com/in/hanan-taraf-464063107;
   the short linkedin.com/in/hanantaraf used in the applications file 404s.
+
+### Applications (Dec 7) — Tier A sprint, all submitted
+- **MiniMax 创意策划** ✅ ("简历已收到") and **MiniMax 大模型生态渠道经理** ✅ ("简历已收到",
+  city=上海) — MiniMax quota now full 3/3.
+- **Moonshot 开发者社区运营** ✅ "Application submitted successfully!" — DevRel pitch,
+  updated resume (Dentisterie since 2015), gender corrected to 女, work exp 20年,
+  expected city 北京, languages EN/FR 精通 + ZH 熟练 + ES/AR 一般. NetEase jigsaw
+  captcha solved manually by Hanan. Full details in Applications_Voyager_Qwen.md.
