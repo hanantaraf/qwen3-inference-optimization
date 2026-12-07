@@ -188,3 +188,16 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
   updated resume (Dentisterie since 2015), gender corrected to 女, work exp 20年,
   expected city 北京, languages EN/FR 精通 + ZH 熟练 + ES/AR 一般. NetEase jigsaw
   captcha solved manually by Hanan. Full details in Applications_Voyager_Qwen.md.
+
+### Project 2 — The Enablement Kit (Dec 7)
+- **Repo live:** https://github.com/hanantaraf/enablement-kit — hands-on EN/ZH
+  lessons built from Project 1's harness + CSVs.
+- **Lesson 01** (Serve an open model in production): complete — EN+ZH text,
+  runnable lab (bench_client.py + serve_vllm.sh), exercises, troubleshooting.
+- **Lesson 02** (Quantize without breaking quality): complete — EN+ZH text,
+  quality_gate.py (20-question quiz + pseudo-PPL, run before every model swap).
+- **Lesson 03** (Debug latency like an SRE): complete — EN+ZH text, prefix-caching
+  lab with big_prompt.txt, spec-dec crossover exercise.
+- **Atomizer** (multilingual shorts pipeline) + **Partner Track** (prompt
+  engineering for non-engineers): specced, in progress.
+- Next: narrated videos per lesson (cloned-voice pipeline from Project 1).
