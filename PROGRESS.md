@@ -201,3 +201,14 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
 - **Atomizer** (multilingual shorts pipeline) + **Partner Track** (prompt
   engineering for non-engineers): specced, in progress.
 - Next: narrated videos per lesson (cloned-voice pipeline from Project 1).
+
+### Enablement Kit — narrated lesson videos (Dec 8)
+- All three lessons now have narrated video walkthroughs, made with the same
+  pipeline as the Project 1 demo: HeyGen "Hanan" cloned voice (Creative Studio,
+  text_to_speech.stream capture) -> terminal-style 1080p scenes (PIL renderer)
+  -> ffmpeg concat. Scripts (.txt) + voice takes (.mp3) committed per lesson.
+- Lesson 01: lesson01_serve_open_model.mp4 (2:42) — serve, sweep, 28x/12% curve, 3 traps.
+- Lesson 02: lesson02_quantize_quality_gate.mp4 (3:02) — INT4 why, quality gate, 14B-AWQ finding.
+- Lesson 03: lesson03_debug_latency_sre.mp4 (2:18) — p50/p95, prefix caching 2.7-5.9x, spec-dec crossover.
+- Each lesson README links its video. Pushed: commits 4b781c7 (L01), 9d611ff (L02+L03).
+- Pipeline scripts in workspace root: gen_l1/l2/l3_voice.py, make_lesson1/2/3_video.py.
