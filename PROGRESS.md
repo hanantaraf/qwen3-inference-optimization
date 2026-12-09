@@ -212,3 +212,22 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
 - Lesson 03: lesson03_debug_latency_sre.mp4 (2:18) — p50/p95, prefix caching 2.7-5.9x, spec-dec crossover.
 - Each lesson README links its video. Pushed: commits 4b781c7 (L01), 9d611ff (L02+L03).
 - Pipeline scripts in workspace root: gen_l1/l2/l3_voice.py, make_lesson1/2/3_video.py.
+
+### Atomizer v1 — multilingual shorts pipeline (Dec 8–9)
+- `enablement-kit/atomizer/atomize.py`: turns each lesson's scene MP4s into
+  vertical 1080x1920 shorts (one clip per scene, 6+6+5 = 17 per language).
+  EN clips reuse the cloned-voice scene audio; ZH clips re-narrate the same
+  visuals from the hand-written `narration_zh/*.txt` translations.
+- 34 clips rendered and pushed (commit 562f3d3), metrics.csv row per clip.
+- **Bilibili review lesson (Dec 9):** first two ZH clips were rejected by
+  risk control — generic reason only. Diffed against the accepted Qwen3 demo:
+  links in description were fine; the rejected pattern was robotic macOS-TTS
+  voice + repo URL burned into every frame + links in description =
+  营销号 (marketing account) signature. Fix: edge-tts zh-CN-XiaoxiaoNeural
+  natural voice, no on-screen link bar, link-free description. Probe clip
+  passed review in ~10 min (BV1S9CrzbEag). v2 clips: commits 90295bd, fa2bc81.
+- WebBridge batch uploader (workspace bilibili_batch.py): title-set needs a
+  verify-and-retry loop (form re-renders reset it to the filename); submit
+  success text is "Upload Submitted Successfully", appears ~60-90s after click.
+- Next: batch-upload remaining 16 ZH clips, fix probe title, YouTube Shorts
+  (pending account switch), then Partner Track.
