@@ -252,3 +252,20 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
   (self-correcting questions, no penalty) — passing lifts the 5/day cap.
 - Next: submit remaining 9 ZH clips once cap lifts, YouTube Shorts after the
   Google account switch, then Partner Track.
+
+### Bilibili distribution complete — all 17 ZH clips live (Dec 12–13)
+- L02②-⑥ went up Dec 12 morning (BV1VCywzoES8, BV1NcyAzLEv8, BV1NcyAzLENi,
+  BV1Kfywz2E4D, BV1xfywz2EEg) after the scheduled finisher was killed by a
+  machine sleep; reran it manually against a fresh tab.
+- L03①-④ went up Dec 13 (BV1CiC1ztEgu, BV1wiC1ztEKN, BV1AeC1zfEDs,
+  BV1keC1zfEkN) after adding an ensure_tab() self-heal — Chrome tabs don't
+  survive multi-hour sleeps, so the finisher now re-acquires a
+  member.bilibili.com tab on demand.
+- Key learning: the 2-day-old harvested upos filenames had expired; fresh
+  UI upload + immediate API add is the reliable path. 17/17 ZH clips live,
+  9 submissions clean, zero rejections in v2.
+- metrics.csv: all 17 ZH rows now carry date + bilibili URL.
+- Quiz (lifts the 5/day cap) remains stuck at 14/60 — answer validations
+  hang under risk control; needs one human captcha solve to unstick.
+- Next: YouTube Shorts (EN clips) once the Google account is switched,
+  then Partner Track applications.
