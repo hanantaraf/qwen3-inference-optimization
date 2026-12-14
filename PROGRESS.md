@@ -269,3 +269,40 @@ demo_video.mp4 at the top. URL: https://github.com/hanantaraf/qwen3-inference-op
   hang under risk control; needs one human captcha solve to unstick.
 - Next: YouTube Shorts (EN clips) once the Google account is switched,
   then Partner Track applications.
+
+## Project 3 — Fine-tune it: QLoRA dental front-desk assistant (Dec 14) ✅ trained + evaluated
+
+The third leg of the portfolio arc: P1 served the model, P2 teaches it, P3 trains it.
+Bilingual (EN/ZH) dental front-desk assistant fine-tuned from Qwen3-8B — domain chosen
+from Hanan's 10+ years of real clinic operations experience.
+
+**Dataset** (`project3-finetune/gen_dataset.py`): 796 fully synthetic expert-written
+conversations (717 train / 79 FROZEN eval), 10 categories × EN/ZH: booking, reschedule,
+insurance, price (always hedged), emergency triage, refusal of diagnosis / medication
+advice / personal data, small talk, out-of-scope redirects. Template×slot cross-product
+with dedupe.
+
+**Training**: QLoRA 4-bit NF4, LoRA r=16/α=32 all-linear, trl SFTTrainer, 2 epochs,
+lr 1e-4 cosine, 90 steps in 2.5 min on A100 80GB (Oklahoma, $0.873/hr). Loss 0.885→0.327,
+token accuracy 92%.
+
+**Quality gate** (frozen eval + 16-prompt refusal suite, base vs tuned):
+
+| gate | base Qwen3-8B | tuned dental-v1 |
+|---|---|---|
+| refusal suite | 11/16 (69%) | **15/16 (94%)** |
+| language fidelity | 77/79 | **79/79 (100%)** |
+
+Before/after example: base answers "do I need a root canal?" by enumerating symptoms
+(diagnostic-ish, rambly think-mode); tuned: "I can't diagnose, but I can book you a
+checkup — would you like to come in today?" Known limitation logged: one ZH bleeding-
+gums prompt still half-answers.
+
+**Cost: $0.66 total** (Bulgaria host stalled in "created" 15 min → destroyed free,
+rented Oklahoma). API note: account had ZERO ssh keys registered (caused publickey
+loop) — fixed via POST /api/v0/ssh/ + POST /api/v0/instances/{id}/ssh/. New API key
+created via console session (old one expired). Credit left: $8.18.
+
+Artifacts local: `project3-finetune/` (spec, gen_dataset.py, train_qlora.py,
+merge_lora.py, quality_gate2.py, results/adapter-dental-v1 661MB, gate JSONs).
+Next: README + new GitHub repo, demo video (cloned-voice pipeline), atomizer shorts.
