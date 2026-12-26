@@ -2,6 +2,8 @@
 
 **Case study:** [English](case-studies/qwen3-inference-optimization-en.md) · [中文](case-studies/qwen3-inference-optimization-zh.md)
 
+**Technical article:** [Quantization Is Not a Checkbox / 量化不是勾选项](articles/quantization-quality-gates-en-zh.md) — bilingual quality gates for reproducible Qwen3 quantization decisions.
+
 **[▶ Watch the 3-minute narrated demo on YouTube](https://youtu.be/3VNvvRVDQBs)** (mirrors: [Bilibili](https://www.bilibili.com/video/BV1M1CGzVEwm/), in-repo [demo_video.mp4](demo_video.mp4)) — every number in it comes from this repo's CSVs.
 
 Benchmarking and optimizing LLM inference the way production teams do it:
